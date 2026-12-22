@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <!-- Сторінка /library/request (controllers/main.py).
+         Змінні від контролера: books - доступні книги для select,
+         values - те, що ввів відвідувач, errors - {поле: текст помилки} -->
+    <template id="request_form_page" name="Library: Request Form">
+        <t t-call="website.layout">
+            <div id="wrap" class="container py-5" style="max-width: 720px;">
+                <h1>Library request</h1>
+                <p class="text-muted">Reserve a book or suggest a new one for the library.</p>
+
+                <!-- enctype="multipart/form-data" обов'язковий для input type="file":
+                     без нього браузер надішле лише ім'я файлу, без вмісту -->
+                <form action="/library/request/submit" method="post" enctype="multipart/form-data">
+                    <!-- Захист від CSRF: Odoo перевіряє цей токен у кожному POST -->
+                    <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+
+                    <!-- input type="text": рядок -> fields.Char -->
+                    <div class="mb-3">
+                        <label class="form-label" for="osl_name">Full name *</label>
+                        <input id="osl_name" type="text" name="name" required="required"
+                               t-attf-class="form-control #{'is-invalid' if errors.get('name') else ''}"
+                               t-att-value="values.get('name')"/>
+                        <div class="invalid-feedback" t-out="errors.get('name')"/>
+                    </div>
+
+                    <div class="row">
+                        <!-- type="email" дає перевірку в браузері, але сервер
+                             однаково перевіряє адресу сам -->
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label" for="osl_email">Email *</label>
+                            <input id="osl_email" type="email" name="email" required="required"
+                                   t-attf-class="form-control #{'is-invalid' if errors.get('email') else ''}"
+                                   t-att-value="values.get('email')"/>
+                            <div class="invalid-feedback" t-out="errors.get('email')"/>
+                        </div>
+                        <!-- type="tel" на телефоні відкриває цифрову клавіатуру -->
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label" for="osl_phone">Phone</label>
+                            <input id="osl_phone" type="tel" name="phone" class="form-control"
+                                   placeholder="+380 __ ___ __ __" t-att-value="values.get('phone')"/>
+                        </div>
+                    </div>
+
+                    <!-- radio: однакове name, різні value -> fields.Selection.
+                         Позначено те, що обрав відвідувач, або reserve за замовчуванням -->
+                    <t t-set="request_type" t-value="values.get('request_type', 'reserve')"/>
+                    <fieldset class="mb-3">
+                        <legend class="form-label fs-6">What do you want to do? *</legend>
+                        <div class="form-check form-check-inline">
+                            <input id="osl_type_reserve" class="form-check-input" type="radio"
+                                   name="request_type" value="reserve"
+                                   t-att-checked="request_type == 'reserve'"/>
+                            <label class="form-check-label" for="osl_type_reserve">Reserve a book</label>
+                        </div>
+                        <div class="form-check form-check-inline">
+                            <input id="osl_type_suggest" class="form-check-input" type="radio"
+                                   name="request_type" value="suggest"
+                                   t-att-checked="request_type == 'suggest'"/>
+                            <label class="form-check-label" for="osl_type_suggest">Suggest a new book</label>
+                        </div>
+                        <div class="text-danger small" t-out="errors.get('request_type')"/>
+                    </fieldset>
+
+                    <!-- select: value опції - id запису -> fields.Many2one.
+                         Опції будуються з бази на кожен показ сторінки -->
+                    <div class="mb-3">
+                        <label class="form-label" for="osl_book">Book to reserve</label>
+                        <select id="osl_book" name="book_id"
+                                t-attf-class="form-select #{'is-invalid' if errors.get('book_id') else ''}">
+                            <option value="">Choose a book...</option>
+                            <t t-foreach="books" t-as="book">
+                                <option t-att-value="book.id"
+                                        t-att-selected="str(book.id) == values.get('book_id')"
+                                        t-out="book.name"/>
+                            </t>
+                        </select>
+                        <div class="invalid-feedback" t-out="errors.get('book_id')"/>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label" for="osl_book_title">Title of the book you suggest</label>
+                        <input id="osl_book_title" type="text" name="book_title"
+                               t-attf-class="form-control #{'is-invalid' if errors.get('book_title') else ''}"
+                               t-att-value="values.get('book_title')"/>
+                        <div class="invalid-feedback" t-out="errors.get('book_title')"/>
+                    </div>
+
+                    <!-- type="date" надсилає YYYY-MM-DD -> fields.Date -->
+                    <div class="mb-3">
+                        <label class="form-label" for="osl_date">When do you need it?</label>
+                        <input id="osl_date" type="date" name="desired_date"
+                               t-attf-class="form-control #{'is-invalid' if errors.get('desired_date') else ''}"
+                               t-att-value="values.get('desired_date')"/>
+                        <div class="invalid-feedback" t-out="errors.get('desired_date')"/>
+                    </div>
+
+                    <!-- textarea: багаторядковий текст -> fields.Text -->
+                    <div class="mb-3">
+                        <label class="form-label" for="osl_note">Note</label>
+                        <textarea id="osl_note" name="note" rows="3" class="form-control"
+                                  t-out="values.get('note')"/>
+                    </div>
+
+                    <!-- file: accept лише фільтрує діалог вибору, розмір і тип
+                         перевіряє контролер -> fields.Binary + ім'я файлу -->
+                    <div class="mb-3">
+                        <label class="form-label" for="osl_document">Library card or document (PDF, PNG, JPG, up to 5 MB)</label>
+                        <input id="osl_document" type="file" name="document" accept=".pdf,.png,.jpg,.jpeg"
+                               t-attf-class="form-control #{'is-invalid' if errors.get('document') else ''}"/>
+                        <div class="invalid-feedback" t-out="errors.get('document')"/>
+                    </div>
+
+                    <!-- checkbox: позначений надсилає value ("on" за замовчуванням),
+                         непозначений не надсилає нічого -> fields.Boolean -->
+                    <div class="form-check mb-4">
+                        <input id="osl_tos" type="checkbox" name="tos_accepted"
+                               t-attf-class="form-check-input #{'is-invalid' if errors.get('tos_accepted') else ''}"
+                               t-att-checked="bool(values.get('tos_accepted'))"/>
+                        <label class="form-check-label" for="osl_tos">I agree to the library rules *</label>
+                        <div class="invalid-feedback" t-out="errors.get('tos_accepted')"/>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Send request</button>
+                </form>
+            </div>
+        </t>
+    </template>
+
+    <template id="request_thanks_page" name="Library: Request Sent">
+        <t t-call="website.layout">
+            <div id="wrap" class="container py-5 text-center">
+                <h1>Thank you!</h1>
+                <p>We have received your request and will contact you by email.</p>
+                <a href="/library/request" class="btn btn-secondary">Send another request</a>
+            </div>
+        </t>
+    </template>
+
+</odoo>

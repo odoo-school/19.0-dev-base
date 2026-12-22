@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <!-- Сам блок: звичайний QWeb-шаблон, який редактор вставляє на сторінку
+         як є. Після вставки це вже HTML сторінки: людина в редакторі може
+         змінити кожен текст, і шаблон модуля на це не впливає.
+         o_cc o_cc1 - класи кольорової схеми сайту, тому блок
+         підхоплює кольори теми, а не наші власні -->
+    <template id="s_library_steps" name="Library Steps">
+        <section class="s_library_steps o_cc o_cc1 pt64 pb64">
+            <div class="container">
+                <h2 class="text-center mb-5">Як взяти книгу в бібліотеці</h2>
+                <div class="row g-4">
+                    <div class="col-lg-4">
+                        <div class="s_library_steps_card h-100 p-4">
+                            <span class="s_library_steps_number">1</span>
+                            <h3 class="h5 mt-3">Знайдіть книгу</h3>
+                            <p>Перегляньте каталог: у ньому лише ті книги, які зараз можна взяти.</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-4">
+                        <div class="s_library_steps_card h-100 p-4">
+                            <span class="s_library_steps_number">2</span>
+                            <h3 class="h5 mt-3">Залиште заявку</h3>
+                            <p>Заповніть коротку форму, бібліотекар отримає її одразу.</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-4">
+                        <div class="s_library_steps_card h-100 p-4">
+                            <span class="s_library_steps_number">3</span>
+                            <h3 class="h5 mt-3">Заберіть книгу</h3>
+                            <p>Ми напишемо на email, коли книга чекатиме на вас.</p>
+                        </div>
+                    </div>
+                </div>
+                <p class="text-center mt-5">
+                    <a href="/library/request" class="btn btn-primary btn-lg">Залишити заявку</a>
+                </p>
+            </div>
+        </section>
+    </template>
+
+</odoo>

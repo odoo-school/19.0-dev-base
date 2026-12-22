@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <!-- Пункт меню сайту. Батько website.main_menu - "шаблон" меню: Odoo сам
+         додасть копію пункту в меню кожного сайту бази.
+         noupdate="1": якщо пункт перейменують чи перемістять на сайті,
+         оновлення модуля цього не відкотить -->
+    <data noupdate="1">
+        <record id="menu_library" model="website.menu">
+            <field name="name">Бібліотека</field>
+            <field name="url">/library</field>
+            <field name="page_id" ref="library_page"/>
+            <field name="parent_id" ref="website.main_menu"/>
+            <field name="sequence" type="int">25</field>
+        </record>
+        <record id="menu_library_books" model="website.menu">
+            <field name="name">Каталог</field>
+            <field name="url">/library/books</field>
+            <field name="parent_id" ref="website.main_menu"/>
+            <field name="sequence" type="int">26</field>
+        </record>
+    </data>
+
+</odoo>

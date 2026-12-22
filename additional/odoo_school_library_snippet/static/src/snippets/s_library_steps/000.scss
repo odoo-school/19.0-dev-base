@@ -1,0 +1,21 @@
+// Стилі лише всередині блоку: клас .s_library_steps не зачепить
+// решту сайту. Колір беремо зі змінної теми, а не задаємо свій
+.s_library_steps {
+    .s_library_steps_card {
+        border: 1px solid rgba(0, 0, 0, 0.1);
+        border-radius: 1rem;
+    }
+
+    .s_library_steps_number {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 3rem;
+        height: 3rem;
+        border-radius: 50%;
+        background-color: o-color('primary');
+        color: color-contrast(o-color('primary'));
+        font-weight: 700;
+        font-size: 1.25rem;
+    }
+}

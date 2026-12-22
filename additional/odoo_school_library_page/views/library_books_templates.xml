@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <!-- Сторінка /library/books - шаблон, який рендерить контролер.
+         На відміну від /library, тут дані з бази: список книг будується
+         наново при кожному відкритті. Редактор такий список не змінює -
+         t-foreach не можна "заморозити" в HTML.
+
+         Щоб сторінку все одно можна було доповнити в редакторі, в шаблоні є
+         дві порожні зони oe_structure з унікальним id. Блоки, які туди
+         вставлять, Odoo збереже в окремому шаблоні-нащадку саме для цієї зони -->
+    <template id="library_books" name="Library Catalog">
+        <t t-call="website.layout">
+            <t t-set="additional_title">Каталог бібліотеки</t>
+            <div id="wrap">
+                <div class="oe_structure" id="oe_structure_osl_library_books_top"/>
+
+                <section class="pt48 pb48">
+                    <div class="container">
+                        <div class="row align-items-end mb-4">
+                            <div class="col-lg-7">
+                                <h1>Каталог бібліотеки</h1>
+                                <p class="lead mb-0">Книги, які зараз можна взяти.</p>
+                            </div>
+                            <div class="col-lg-5 mt-3 mt-lg-0">
+                                <!-- GET-форма: пошук потрапляє в адресу, тож посилання
+                                     на результат можна надіслати колезі. CSRF-токен не
+                                     потрібен - форма нічого не змінює -->
+                                <form action="/library/books" method="get" role="search" class="d-flex gap-2">
+                                    <input type="search" name="search" class="form-control" t-att-value="search"
+                                           placeholder="Назва або автор" aria-label="Пошук книги" maxlength="100"/>
+                                    <button type="submit" class="btn btn-primary">Знайти</button>
+                                </form>
+                            </div>
+                        </div>
+
+                        <div t-if="books" class="row g-4">
+                            <div t-foreach="books" t-as="book" class="col-md-6 col-lg-4">
+                                <div class="card h-100 osl_library_book">
+                                    <div class="card-body">
+                                        <h2 class="h5 card-title" t-out="book.name"/>
+                                        <p class="card-text text-muted mb-1" t-if="book.author_id" t-out="book.author_id.name"/>
+                                        <p class="card-text small text-muted" t-if="book.publication_date">
+                                            Рік видання: <t t-out="book.publication_date.year"/>
+                                        </p>
+                                    </div>
+                                    <div class="card-footer bg-transparent border-0 pt-0">
+                                        <a href="/library/request" class="btn btn-sm btn-outline-primary">Взяти книгу</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div t-else="" class="alert alert-info">
+                            <t t-if="search">За запитом «<t t-out="search"/>» нічого не знайдено.</t>
+                            <t t-else="">Зараз усі книги на руках. Залиште заявку - ми напишемо, коли книга повернеться.</t>
+                        </div>
+                    </div>
+                </section>
+
+                <div class="oe_structure" id="oe_structure_osl_library_books_bottom"/>
+            </div>
+        </t>
+    </template>
+
+</odoo>

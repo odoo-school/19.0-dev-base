@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <record id="odoo_school_library_request_view_list" model="ir.ui.view">
+        <field name="name">odoo.school.library.request.view.list</field>
+        <field name="model">odoo.school.library.request</field>
+        <field name="arch" type="xml">
+            <list decoration-muted="state == 'rejected'" decoration-info="state == 'new'">
+                <field name="create_date" string="Received"/>
+                <field name="name"/>
+                <field name="email"/>
+                <field name="request_type"/>
+                <field name="book_id"/>
+                <field name="book_title"/>
+                <field name="desired_date"/>
+                <field name="state" widget="badge"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="odoo_school_library_request_view_form" model="ir.ui.view">
+        <field name="name">odoo.school.library.request.view.form</field>
+        <field name="model">odoo.school.library.request</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_create_book"
+                            type="object"
+                            string="Create Book"
+                            class="btn-primary"
+                            invisible="state != 'new' or request_type != 'suggest'"/>
+                    <button name="action_done"
+                            type="object"
+                            string="Mark as Done"
+                            invisible="state != 'new' or request_type != 'reserve'"/>
+                    <button name="action_reject"
+                            type="object"
+                            string="Reject"
+                            invisible="state != 'new'"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group string="Visitor">
+                            <field name="name"/>
+                            <field name="email" widget="email"/>
+                            <field name="phone" widget="phone"/>
+                        </group>
+                        <group string="Request">
+                            <field name="request_type" widget="radio"/>
+                            <field name="book_id" invisible="request_type != 'reserve'"/>
+                            <field name="book_title" invisible="request_type != 'suggest'"/>
+                            <field name="created_book_id" invisible="not created_book_id"/>
+                            <field name="desired_date"/>
+                            <field name="tos_accepted"/>
+                            <!-- filename - поле, звідки віджет візьме ім'я файлу
+                                 для кнопки завантаження -->
+                            <field name="document" filename="document_name"/>
+                            <field name="document_name" invisible="1"/>
+                        </group>
+                    </group>
+                    <field name="note" placeholder="The visitor left no note"/>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="odoo_school_library_request_view_search" model="ir.ui.view">
+        <field name="name">odoo.school.library.request.view.search</field>
+        <field name="model">odoo.school.library.request</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="email"/>
+                <field name="book_id"/>
+                <filter name="filter_new" string="New" domain="[('state', '=', 'new')]"/>
+                <separator/>
+                <filter name="filter_reserve" string="Reservations" domain="[('request_type', '=', 'reserve')]"/>
+                <filter name="filter_suggest" string="Suggestions" domain="[('request_type', '=', 'suggest')]"/>
+                <group>
+                    <filter name="group_by_state" string="Status" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="odoo_school_library_request_action" model="ir.actions.act_window">
+        <field name="name">Website Requests</field>
+        <field name="res_model">odoo.school.library.request</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_filter_new': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No requests yet</p>
+            <p>Visitors send requests from the website page /library/request.</p>
+        </field>
+    </record>
+
+    <menuitem id="odoo_school_library_request_menu"
+              name="Website Requests"
+              parent="odoo_school_library.odoo_school_library_main_menu"
+              action="odoo_school_library_request_action"
+              sequence="20"/>
+
+</odoo>
