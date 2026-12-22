@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <record id="odoo_school_library_book_import_view_form" model="ir.ui.view">
+        <field name="name">odoo.school.library.book.import.view.form</field>
+        <field name="model">odoo.school.library.book.import</field>
+        <field name="arch" type="xml">
+            <form string="Import Books">
+                <field name="state" invisible="1"/>
+                <!-- Крок 1: вибір файлу -->
+                <group invisible="state != 'draft'">
+                    <!-- filename - поле, куди віджет запише ім'я вибраного файлу:
+                         за розширенням візард вирішує, як читати файл -->
+                    <field name="file" filename="file_name"/>
+                    <field name="file_name" invisible="1"/>
+                    <!-- Режим = як імпорт поводиться з транзакцією -->
+                    <field name="import_mode" widget="radio"/>
+                    <field name="update_existing"/>
+                </group>
+                <div class="text-muted" invisible="state != 'draft'">
+                    Columns: name (required), isbn, author, publication_date, purchase_price.
+                    Books are matched by ISBN.
+                </div>
+                <!-- Крок 2: результат. Після перевірки (Check Only) візард лишається
+                     в draft, щоб той самий файл можна було одразу імпортувати -->
+                <div invisible="not result_message" class="alert alert-info mt-3" role="status">
+                    <field name="result_message" nolabel="1"/>
+                </div>
+                <footer>
+                    <button name="action_import" type="object" string="Import"
+                            class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_download_template" type="object" string="Download Template"
+                            invisible="state != 'draft'"/>
+                    <button name="action_open_books" type="object" string="Open Imported Books"
+                            class="btn-primary" invisible="state != 'done'"/>
+                    <button string="Close" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- binding_model_id - дія з'явиться в меню "Дії" списку книг -->
+    <record id="odoo_school_library_book_import_action" model="ir.actions.act_window">
+        <field name="name">Import Books</field>
+        <field name="res_model">odoo.school.library.book.import</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="odoo_school_library.model_odoo_school_library_book"/>
+        <field name="binding_view_types">list</field>
+    </record>
+
+    <menuitem id="odoo_school_library_book_import_menu"
+              name="Import Books"
+              parent="odoo_school_library.odoo_school_library_menu_catalog"
+              action="odoo_school_library_book_import_action"
+              groups="odoo_school_library.odoo_school_library_group_user"
+              sequence="90"/>
+
+</odoo>
