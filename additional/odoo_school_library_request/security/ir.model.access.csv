@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_odoo_school_library_request_user,odoo.school.library.request.user,model_odoo_school_library_request,odoo_school_library.odoo_school_library_group_user,1,1,0,0
+access_odoo_school_library_request_manager,odoo.school.library.request.manager,model_odoo_school_library_request,odoo_school_library.odoo_school_library_group_manager,1,1,1,1

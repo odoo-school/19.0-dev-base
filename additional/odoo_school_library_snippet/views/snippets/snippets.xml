@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <!-- Реєстрація блоку в панелі редактора: без цього шаблон існує,
+         але в списку блоків його немає. group - вкладка панелі,
+         keywords - слова для пошуку блоку -->
+    <template id="snippets" inherit_id="website.snippets" name="Library Snippets">
+        <xpath expr="//snippets[@id='snippet_structure']" position="inside">
+            <t t-snippet="odoo_school_library_snippet.s_library_steps" string="Library Steps" group="content"
+               t-thumbnail="/website/static/src/img/snippets_thumbs/s_three_columns.svg">
+                <keywords>library, book, steps, how it works, бібліотека, книга, кроки</keywords>
+            </t>
+        </xpath>
+    </template>
+
+</odoo>

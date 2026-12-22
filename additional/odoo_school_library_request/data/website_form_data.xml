@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <!-- Другий спосіб зробити форму - без коду, конструктором сайту.
+         Після цих записів у Website -> Edit -> блок Form з'являється дія
+         "Send a library request": форма шле дані на /website/form/<model>,
+         а стандартний контролер модуля website створює запис -->
+    <record id="model_odoo_school_library_request" model="ir.model">
+        <field name="website_form_key">send_library_request</field>
+        <field name="website_form_access" eval="True"/>
+        <field name="website_form_label">Send a library request</field>
+        <!-- Поля, яких немає в моделі, конструктор допише текстом у note -->
+        <field name="website_form_default_field_id" ref="field_odoo_school_library_request__note"/>
+    </record>
+
+    <!-- Білий список: лише ці поля можна заповнити з публічної форми.
+         state, created_book_id та інші службові поля відвідувач не змінить,
+         навіть якщо допише їх у HTML -->
+    <function model="ir.model.fields" name="formbuilder_whitelist">
+        <value>odoo.school.library.request</value>
+        <value eval="[
+            'name',
+            'email',
+            'phone',
+            'book_title',
+            'note',
+        ]"/>
+    </function>
+
+</odoo>

@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <!-- Сторінка /library - запис моделі website.page. Це те саме, що робить
+         кнопка "+New > Page" в редакторі, лише сторінка приходить з модулем:
+         вона є одразу після встановлення, на будь-якій базі.
+
+         Вміст - звичайна розмітка стандартних блоків Odoo. Клас блоку
+         (s_banner, s_text_image...) і data-snippet кажуть редактору, що це
+         блок, тому після встановлення сторінку можна редагувати мишкою,
+         як будь-яку іншу.
+
+         Правки з редактора зберігаються в копії шаблону для сайту (COW), а не
+         тут. Оновлення модуля не зітре їх: Odoo переносить у таку копію лише
+         ті поля, яких на сайті не змінювали. -->
+    <record id="library_page" model="website.page">
+        <field name="name">Бібліотека</field>
+        <field name="type">qweb</field>
+        <field name="url">/library</field>
+        <field name="key">odoo_school_library_page.library_page</field>
+        <field name="is_published" eval="True"/>
+        <field name="website_indexed" eval="True"/>
+        <field name="website_meta_description">Бібліотека Odoo School: книги з розробки на Odoo, які можна взяти почитати.</field>
+        <!-- Сторінка ще й з'явиться в діалозі "+New > Page" (розділ Custom)
+             як заготовка для нових сторінок -->
+        <field name="is_new_page_template" eval="True"/>
+        <field name="arch" type="xml">
+            <t t-name="odoo_school_library_page.library_page">
+                <t t-call="website.layout">
+                    <!-- #wrap з класом oe_structure - зона, куди редактор
+                         дозволяє вставляти, переставляти й видаляти блоки -->
+                    <div id="wrap" class="oe_structure oe_empty">
+
+                        <section class="s_banner o_cc o_cc5 pt96 pb96 osl_library_hero" data-snippet="s_banner">
+                            <div class="container">
+                                <div class="row">
+                                    <div class="col-lg-7">
+                                        <h1 class="display-4">Бібліотека <strong>Odoo School</strong></h1>
+                                        <p class="lead">Книги для розробників Odoo: беріть, читайте й повертайте вчасно.</p>
+                                        <p>
+                                            <a href="/library/books" class="btn btn-lg btn-primary">Переглянути каталог</a>
+                                            <a href="/library/request" class="btn btn-lg btn-outline-light ms-2">Залишити заявку</a>
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <section class="s_text_image pt80 pb80" data-snippet="s_text_image">
+                            <div class="container">
+                                <div class="row align-items-center">
+                                    <div class="col-lg-5 pt16 pb16">
+                                        <h2 class="h3-fs">Навіщо нам <strong>бібліотека</strong></h2>
+                                        <p>Документація відповідає на питання «як», а книги - на питання «чому».
+                                            Ми зібрали те, що читали самі, поки вчили Odoo.</p>
+                                        <p>Книгу можна взяти на два тижні. Якщо її зараз немає - залиште заявку,
+                                            і бібліотекар напише, коли вона повернеться.</p>
+                                    </div>
+                                    <div class="col-lg-6 offset-lg-1 pt16 pb16">
+                                        <img src="/web/image/website.s_text_image_default_image"
+                                             class="img img-fluid mx-auto rounded" alt="Книги в бібліотеці"/>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <section class="s_text_block o_cc o_cc2 pt64 pb64" data-snippet="s_text_block">
+                            <div class="container">
+                                <div class="row text-center">
+                                    <div class="col-lg-4 pt16 pb16">
+                                        <p class="display-5 fw-bold mb-0">14</p>
+                                        <p class="lead">днів - стандартний термін</p>
+                                    </div>
+                                    <div class="col-lg-4 pt16 pb16">
+                                        <p class="display-5 fw-bold mb-0">1</p>
+                                        <p class="lead">форма, щоб взяти книгу</p>
+                                    </div>
+                                    <div class="col-lg-4 pt16 pb16">
+                                        <p class="display-5 fw-bold mb-0">0</p>
+                                        <p class="lead">гривень за користування</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <section class="s_call_to_action o_cc o_cc5 pt64 pb64" data-snippet="s_call_to_action">
+                            <div class="container">
+                                <div class="row align-items-center">
+                                    <div class="col-lg-9">
+                                        <h2 class="h3-fs">Не знайшли потрібну книгу?</h2>
+                                        <p class="lead">Запропонуйте її - ми розглядаємо кожну заявку.</p>
+                                    </div>
+                                    <div class="col-lg-3 text-lg-end">
+                                        <a href="/library/request" class="btn btn-primary btn-lg">Запропонувати книгу</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                    </div>
+                </t>
+            </t>
+        </field>
+    </record>
+
+</odoo>
