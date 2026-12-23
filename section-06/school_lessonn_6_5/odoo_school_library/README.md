@@ -1,0 +1,57 @@
+# Odoo School Library
+
+Library management for the Odoo School course "Odoo Development Base",
+section 6 "Module formalization", lesson 6-5 "Adding documentation".
+
+The module keeps a catalogue of books with inventory numbers, issues books
+to readers, separates librarians from library administrators, and schedules
+activities for publication anniversaries. Readers see their books on the
+`/library/my-books` page.
+
+## Installation
+
+To install this module, you need to:
+
+1. Clone the repository.
+2. Add the repository path to the `addons_path` of the config file.
+3. Update the apps list.
+4. Install the module.
+
+## Configuration
+
+To give a user access to the library, you need to:
+
+1. Go to **Settings > Users & Companies > Users**.
+2. Open the user and choose **Librarian** or **Administrator**
+   in the **Library** field.
+
+The scheduled action **Library: Publication anniversaries** runs on the first
+day of every month. It can be changed in **Settings > Technical >
+Scheduled Actions** (developer mode).
+
+## Usage
+
+To manage the books, you need to:
+
+1. Go to **Library > Catalog > Books**.
+2. Create a book, set the reader and click **Take Book**.
+3. Use **Write Off** to archive a book (library administrators only).
+
+### Notes
+
+- Demo librarians (demo database only): `olena` / `olena` and `taras` / `taras`.
+- Run the tests with `--test-tags /odoo_school_library`.
+
+## Changelog
+
+See [CHANGELOG.md](CHANGELOG.md).
+
+## Credits
+
+### Authors
+
+- Odoo School
+
+### Website
+
+- https://odoo.school/
